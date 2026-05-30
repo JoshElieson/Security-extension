@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "types": ["chrome", "vite/client"]
+  },
+  "include": [
+    "src/background/**/*.ts",
+    "src/content/**/*.ts",
+    "src/shared/**/*.ts",
+    "src/ui/App.tsx",
+    "src/ui/main.tsx",
+    "src/ui/hooks/**/*.ts"
+  ],
+  "exclude": [
+    "src/ui/components/**",
+    "src/shared/demo-scan.ts",
+    "src/shared/export-report.ts",
+    "src/shared/scoring/**"
+  ]
+}

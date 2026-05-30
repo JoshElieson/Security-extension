@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "WebGuard",
+  "version": "1.0.0",
+  "description": "Security dashboard showing what a website can access, store, and communicate with.",
+  "icons": {
+    "16": "public/icons/icon-16.png",
+    "48": "public/icons/icon-48.png",
+    "128": "public/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open WebGuard",
+    "default_popup": "src/ui/index.html"
+  },
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["tabs", "storage", "webRequest", "cookies", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}
